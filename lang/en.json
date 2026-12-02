@@ -139,5 +139,48 @@
       "text": "Sign up, complete your first task and wake up your pet!",
       "btn": "Sign up"
     }
+  },
+  "auth": {
+    "eyebrow": "Account",
+    "title": "Welcome to SaryKoz",
+    "lead": "Your account stores device results, checklists, coins and your pet.",
+    "tabLogin": "Sign in",
+    "tabSignup": "Sign up",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePh": "e.g. Aruzhan",
+    "lastNamePh": "e.g. Serikova",
+    "phone": "Phone number",
+    "phoneHint": "Kazakhstan number: +7 7XX XXX XX XX or 8 7XX XXX XX XX",
+    "email": "Email",
+    "emailPh": "name@example.com",
+    "password": "Password",
+    "password2": "Repeat password",
+    "pwHint": "At least 8 characters with letters and digits.",
+    "showPw": "Show password",
+    "agree": "I agree that my data is stored on this device and understand that SaryKoz does not replace a doctor.",
+    "loginBtn": "Sign in",
+    "signupBtn": "Create account",
+    "noAccount": "No account yet?",
+    "localNote": "In the demo version data is stored only in this browser. A real database will be connected later.",
+    "logout": "Sign out",
+    "profileTitle": "My profile",
+    "signedIn": "Signed in",
+    "toDiary": "Open diary",
+    "welcome": "Welcome, {name}! Here are 20 coins as a gift 🎁",
+    "welcomeBack": "Good to see you again, {name}!",
+    "saved": "Saved",
+    "loggedOut": "You have signed out",
+    "err": {
+      "name": "Enter at least 2 letters (letters and hyphens only).",
+      "phone": "Enter a valid phone number (10–15 digits).",
+      "email": "Enter a valid email address.",
+      "password": "At least 8 characters with letters and digits.",
+      "password2": "Passwords do not match.",
+      "agree": "Please agree to continue.",
+      "required": "Please fill in this field.",
+      "badCredentials": "Wrong email or password.",
+      "emailTaken": "An account with this email already exists. Try signing in."
+    }
   }
 }

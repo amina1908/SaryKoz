@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.register">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="auth.eyebrow"></span>
+      <h1 data-i18n="auth.title"></h1>
+      <p class="lead" data-i18n="auth.lead"></p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container auth-wrap">
+      <!-- logged-in view -->
+      <div class="card hidden" id="profile-card">
+        <div class="card-title"><h2 data-i18n="auth.profileTitle"></h2><span class="badge badge-ok" data-i18n="auth.signedIn"></span></div>
+        <form class="form" id="profile-form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="p-first" data-i18n="auth.firstName"></label><input id="p-first" name="firstName" autocomplete="given-name" required><div class="error" data-i18n="auth.err.name"></div></div>
+            <div class="field"><label for="p-last" data-i18n="auth.lastName"></label><input id="p-last" name="lastName" autocomplete="family-name" required><div class="error" data-i18n="auth.err.name"></div></div>
+          </div>
+          <div class="field"><label for="p-phone" data-i18n="auth.phone"></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="error" data-i18n="auth.err.phone"></div></div>
+          <div class="field"><label for="p-email" data-i18n="auth.email"></label><input id="p-email" type="email" disabled></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" data-i18n="common.save"></button>
+            <a class="btn btn-accent" href="diary.html" data-i18n="auth.toDiary"></a>
+            <button class="btn btn-ghost" type="button" id="logout" data-i18n="auth.logout"></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- auth view -->
+      <div class="card" id="auth-card">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true" data-i18n="auth.tabLogin"></button>
+          <button type="button" role="tab" id="tab-signup" aria-controls="signup-form" aria-selected="false" data-i18n="auth.tabSignup"></button>
+        </div>
+
+        <form class="form" id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div class="field"><label for="l-email" data-i18n="auth.email"></label><input id="l-email" name="email" type="email" autocomplete="email" inputmode="email" required data-i18n-placeholder="auth.emailPh"><div class="error" data-i18n="auth.err.email"></div></div>
+          <div class="field"><label for="l-pass" data-i18n="auth.password"></label>
+            <div class="pw-wrap"><input id="l-pass" name="password" type="password" autocomplete="current-password" required><button class="pw-toggle" type="button" data-i18n-aria="auth.showPw">👁️</button></div>
+            <div class="error" data-i18n="auth.err.required"></div></div>
+          <div class="alert alert-danger hidden" id="login-error" role="alert"><span class="a-ico">⚠️</span><p data-i18n="auth.err.badCredentials"></p></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" data-i18n="auth.loginBtn"></button>
+          <p class="small muted center mb-0"><span data-i18n="auth.noAccount"></span> <a href="#" data-goto="signup" data-i18n="auth.tabSignup"></a></p>
+        </form>
+
+        <form class="form hidden" id="signup-form" role="tabpanel" aria-labelledby="tab-signup" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="s-first" data-i18n="auth.firstName"></label><input id="s-first" name="firstName" autocomplete="given-name" required data-i18n-placeholder="auth.firstNamePh"><div class="error" data-i18n="auth.err.name"></div></div>
+            <div class="field"><label for="s-last" data-i18n="auth.lastName"></label><input id="s-last" name="lastName" autocomplete="family-name" required data-i18n-placeholder="auth.lastNamePh"><div class="error" data-i18n="auth.err.name"></div></div>
+          </div>
+          <div class="field"><label for="s-phone" data-i18n="auth.phone"></label><input id="s-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 7XX XXX XX XX"><div class="hint" data-i18n="auth.phoneHint"></div><div class="error" data-i18n="auth.err.phone"></div></div>
+          <div class="field"><label for="s-email" data-i18n="auth.email"></label><input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" required data-i18n-placeholder="auth.emailPh"><div class="error" id="s-email-err" data-i18n="auth.err.email"></div></div>
+          <div class="field"><label for="s-pass" data-i18n="auth.password"></label>
+            <div class="pw-wrap"><input id="s-pass" name="password" type="password" autocomplete="new-password" required><button class="pw-toggle" type="button" data-i18n-aria="auth.showPw">👁️</button></div>
+            <div class="strength"><i id="pw-meter"></i></div>
+            <div class="hint" data-i18n="auth.pwHint"></div>
+            <div class="error" data-i18n="auth.err.password"></div></div>
+          <div class="field"><label for="s-pass2" data-i18n="auth.password2"></label>
+            <div class="pw-wrap"><input id="s-pass2" name="password2" type="password" autocomplete="new-password" required><button class="pw-toggle" type="button" data-i18n-aria="auth.showPw">👁️</button></div>
+            <div class="error" data-i18n="auth.err.password2"></div></div>
+          <div class="field" id="agree-field">
+            <label class="check-line"><input type="checkbox" id="s-agree" required><span data-i18n="auth.agree"></span></label>
+            <div class="error" data-i18n="auth.err.agree"></div>
+          </div>
+          <div class="alert alert-danger hidden" id="signup-error" role="alert"><span class="a-ico">⚠️</span><p></p></div>
+          <button class="btn btn-accent btn-lg btn-block" type="submit" data-i18n="auth.signupBtn"></button>
+          <p class="small muted mb-0" data-i18n="auth.localNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/register.js"></script>
+</body>
+</html>
