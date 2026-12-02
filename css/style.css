@@ -555,3 +555,18 @@ pre.code .k { color: var(--yellow-400); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Pet animations ---------- */
+.pet-bounce, .pet-wobble { transform-box: fill-box; transform-origin: 50% 100%; }
+.pet-bounce { animation: petBob 2.4s ease-in-out infinite; }
+.pet-wobble { animation: petWobble 3s ease-in-out infinite; }
+.pet-stage.jump .pet-bounce, .pet-stage.jump .pet-wobble { animation: petJump .6s ease; }
+.pet-eyes { animation: petBlink 4.5s infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes petBob { 50% { transform: translateY(-6px) scaleY(1.02); } }
+@keyframes petWobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(0); } }
+@keyframes petJump { 30% { transform: translateY(-40px) scale(1.05, .95); } 60% { transform: translateY(0) scale(1.05, .92); } }
+@keyframes petBlink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.pet-stage { cursor: pointer; }
+.grid > *, .task-list > * { min-width: 0; }
+.task .t-reward { white-space: normal; flex-wrap: wrap; }
+.task > .btn, .task > .badge { flex: none; }

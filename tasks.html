@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.tasks">
+<main>
+  <section class="page-hero">
+    <div class="container flex-between">
+      <div>
+        <span class="eyebrow" data-i18n="tasks.eyebrow"></span>
+        <h1 data-i18n="tasks.title"></h1>
+        <p class="lead" data-i18n="tasks.lead"></p>
+      </div>
+      <div class="progress-ring" id="ring" style="--p:0"><div id="ring-text">0/0</div></div>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="container" id="root">
+      <div class="grid grid-3">
+        <div class="kpi"><div class="k-label" data-i18n="tasks.coins"></div><div class="k-value"><span class="flex" style="gap:6px"><i class="coin" style="width:24px;height:24px"></i><span id="coins">0</span></span></div></div>
+        <div class="kpi"><div class="k-label" data-i18n="diary.streak"></div><div class="k-value">🔥 <span id="streak">0</span></div></div>
+        <div class="kpi"><div class="k-label" data-i18n="tasks.week"></div><div class="streak-days mt-1" id="week"></div></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-title"><h2 style="font-size:1.25rem" data-i18n="tasks.today"></h2><span class="badge badge-y" id="bonus"></span></div>
+        <div class="task-list" id="tasks"></div>
+      </div>
+
+      <div class="grid grid-2 mt-3" style="align-items:start">
+        <div class="card">
+          <h2 style="font-size:1.25rem" data-i18n="tasks.howTitle"></h2>
+          <ul class="list-check">
+            <li data-i18n="tasks.how1"></li><li data-i18n="tasks.how2"></li><li data-i18n="tasks.how3"></li><li data-i18n="tasks.how4"></li>
+          </ul>
+          <a class="btn btn-accent mt-2" href="pet.html" data-i18n="tasks.toPet"></a>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.25rem" data-i18n="tasks.history"></h2>
+          <div id="log" class="small"></div>
+        </div>
+      </div>
+      <div class="mt-3" data-disclaimer></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/tasks.js"></script>
+</body>
+</html>

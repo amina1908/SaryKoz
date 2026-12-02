@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.pet">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="pet.eyebrow"></span>
+      <h1 data-i18n="pet.title"></h1>
+      <p class="lead" data-i18n="pet.lead"></p>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="container" id="root">
+      <div class="pet-layout">
+        <div class="card">
+          <div class="pet-stage" id="stage" role="button" tabindex="0" data-i18n-aria="pet.tapHint">
+            <div id="pet-svg" style="width:100%;height:100%"></div>
+            <div class="pet-bubble" id="bubble"></div>
+          </div>
+          <div class="mt-2">
+            <div class="flex-between">
+              <div class="field" style="flex:1;min-width:160px">
+                <label for="pet-name" data-i18n="pet.name"></label>
+                <div class="flex"><input id="pet-name" maxlength="20" data-i18n-placeholder="pet.namePh"><button class="btn btn-primary btn-sm" type="button" id="save-name" data-i18n="common.save"></button></div>
+              </div>
+            </div>
+            <div class="flex-between mt-2">
+              <b id="stage-name"></b><span class="small muted" id="xp-text"></span>
+            </div>
+            <div class="bar mt-1"><i id="xp-bar" style="width:0"></i></div>
+            <p class="small muted mt-1 mb-0" data-i18n="pet.howGrow"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><h2 style="font-size:1.25rem" data-i18n="pet.shop"></h2><span class="coin-pill"><i class="coin"></i><span id="coins">0</span></span></div>
+          <div class="shop-tabs chips" id="shop-tabs" role="tablist"></div>
+          <div class="shop-grid" id="shop"></div>
+          <p class="small muted mt-2 mb-0"><span data-i18n="pet.earnMore"></span> <a href="tasks.html" data-i18n="nav.tasks"></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/pet.js"></script>
+</body>
+</html>

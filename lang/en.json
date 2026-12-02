@@ -587,5 +587,141 @@
         "benefit": "relaxes the eyes and relieves fatigue."
       }
     }
+  },
+  "tasks": {
+    "eyebrow": "Every day",
+    "title": "Daily tasks",
+    "lead": "Do simple check-ups and healthy habits, earn coins and grow your pet.",
+    "coins": "Coins",
+    "week": "Last 7 days",
+    "today": "Today’s tasks",
+    "bonus": "All tasks: +{n} bonus",
+    "done": "Done",
+    "go": "Go",
+    "markDone": "I did it!",
+    "auto": "counted automatically",
+    "earned": "+{n} coins: {task}",
+    "bonusAll": "Bonus for all tasks",
+    "bought": "Purchase",
+    "noHistory": "Nothing yet. Complete your first task!",
+    "howTitle": "How it works",
+    "how1": "Tasks reset every day at midnight.",
+    "how2": "Scans, the checklist, exercises and visiting your pet are counted automatically.",
+    "how3": "Complete at least one task every day to keep your streak 🔥",
+    "how4": "Spend coins on outfits and backgrounds for your pet.",
+    "toPet": "To my pet 🐣",
+    "history": "Coin history",
+    "items": {
+      "scan": {
+        "name": "Eye scan",
+        "desc": "Do a scan with the SaryKoz device (or in demo mode)."
+      },
+      "survey": {
+        "name": "Wellbeing checklist",
+        "desc": "Tick what bothers your eyes today."
+      },
+      "exercise": {
+        "name": "Eye exercises",
+        "desc": "Finish at least one exercise."
+      },
+      "rule202020": {
+        "name": "20-20-20 rule",
+        "desc": "Look far away for 20 seconds — press and follow the timer."
+      },
+      "blinkBreak": {
+        "name": "Blink break",
+        "desc": "Look away from the screen and blink slowly for 15 seconds."
+      },
+      "water": {
+        "name": "Glass of water",
+        "desc": "Drink a glass of water — it helps against dry eyes."
+      },
+      "outdoor": {
+        "name": "Time outdoors",
+        "desc": "At least 30 minutes in fresh air without your phone."
+      },
+      "light": {
+        "name": "Good light",
+        "desc": "Do homework in bright light, not in the dark."
+      },
+      "sleep": {
+        "name": "Screens off an hour before bed",
+        "desc": "Put your phone away 1 hour before sleep."
+      },
+      "petVisit": {
+        "name": "Visit your pet",
+        "desc": "Drop by and play with your pet."
+      }
+    }
+  },
+  "pet": {
+    "eyebrow": "Pet",
+    "title": "My pet Közik",
+    "lead": "It grows when you take care of your eyes regularly. Complete tasks, earn XP and coins, buy outfits!",
+    "name": "Pet name",
+    "namePh": "Choose a name",
+    "defaultName": "Közik",
+    "tapHint": "Pet your pet",
+    "howGrow": "Each coin earned from a task = 1 XP. If you don’t visit for a while, your pet gets sad.",
+    "xpTo": "{xp} / {need} XP to “{next}”",
+    "maxStage": "{xp} XP · max stage!",
+    "grewUp": "Your pet has grown! Go and see 🐣",
+    "stages": {
+      "egg": "Egg",
+      "baby": "Baby",
+      "kid": "Kid",
+      "teen": "Teen",
+      "adult": "Grown-up"
+    },
+    "moods": {
+      "happy": "{name} is happy! Thanks for caring for your eyes 💜",
+      "ok": "{name} is waiting for today’s tasks!",
+      "sad": "{name} misses you… Shall we do some exercises?",
+      "sleepy": "{name} is asleep. Complete a task to wake it up!"
+    },
+    "phrases": [
+      "Hee-hee, that tickles!",
+      "Blink 10 times with me!",
+      "Look out of the window for 20 seconds 🌳",
+      "You’re the best friend!",
+      "Don’t forget to drink water 💧",
+      "Eyes love a rest 😌"
+    ],
+    "shop": "Shop",
+    "earnMore": "Need more coins? Complete",
+    "wear": "Wear",
+    "takeOff": "Take off",
+    "equipped": "Selected",
+    "bought": "Bought! Your pet loves it",
+    "notEnough": "Not enough coins",
+    "types": {
+      "color": "Colour",
+      "bg": "Background",
+      "hat": "Hats",
+      "glasses": "Glasses",
+      "extra": "Accessories"
+    },
+    "items": {
+      "color-purple": "Purple",
+      "color-yellow": "Sunny",
+      "color-mint": "Mint",
+      "color-pink": "Pink",
+      "color-sky": "Sky",
+      "color-galaxy": "Galaxy",
+      "bg-room": "Room",
+      "bg-steppe": "Steppe",
+      "bg-mountains": "Alatau mountains",
+      "bg-space": "Space",
+      "hat-cap": "Cap",
+      "hat-crown": "Crown",
+      "hat-tubeteika": "Takiya skullcap",
+      "hat-party": "Party hat",
+      "glasses-round": "Round glasses",
+      "glasses-sun": "Sunglasses",
+      "glasses-star": "Star glasses",
+      "extra-scarf": "Scarf",
+      "extra-bow": "Bow",
+      "extra-medal": "Medal"
+    }
   }
 }
