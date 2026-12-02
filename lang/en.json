@@ -490,5 +490,102 @@
     "demoData": "Add demo history",
     "demoAdded": "14 demo scans added",
     "showAll": "Show all ({n})"
+  },
+  "exercises": {
+    "eyebrow": "Exercises",
+    "title": "Eye exercises",
+    "lead": "8 short exercises with a cartoon eye. Copy the character’s movements and follow the star — keep your head still.",
+    "voice": "Voice guidance",
+    "voiceOk": "🔊 Voice available",
+    "voiceMissing": "🔇 Your browser has no voice for this language — captions are shown",
+    "rule1": "Sit comfortably with a straight back. Keep your head still — only your eyes move.",
+    "rule2": "If you wear glasses, take them off. It’s better to remove contact lenses too.",
+    "rule3": "Stop if you feel pain or dizziness.",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "again": "Again",
+    "restart": "Restart",
+    "sec": "sec",
+    "paused": "Paused",
+    "pressStart": "Press “Start”",
+    "howTo": "How to do it",
+    "benefit": "Benefit:",
+    "wellDone": "Well done! Exercise complete",
+    "cues": {
+      "ready": "Get ready: look at the star",
+      "up": "Look up",
+      "down": "Look down",
+      "left": "Look left",
+      "right": "Look right",
+      "upLeft": "Up and left",
+      "downRight": "Down and right",
+      "upRight": "Up and right",
+      "downLeft": "Down and left",
+      "circleCw": "Circles clockwise",
+      "circleCcw": "Now counter-clockwise",
+      "figure8": "Draw a figure eight with your eyes",
+      "blinkFast": "Blink quickly",
+      "squeeze": "Squeeze your eyes shut",
+      "openWide": "Open your eyes wide",
+      "near": "Look at something close",
+      "far": "Now look far away",
+      "rubHands": "Rub your palms to warm them up",
+      "cover": "Cover your eyes with your palms",
+      "breatheIn": "Breathe in slowly…",
+      "breatheOut": "Breathe out slowly…",
+      "openSlowly": "Slowly open your eyes",
+      "done": "Done! Great job 🎉"
+    },
+    "items": {
+      "upDown": {
+        "name": "Up and down",
+        "desc": "Move your gaze smoothly up and down.",
+        "how": "Without moving your head, look as far up as you can, hold for a second, then look down. Repeat 8 times.",
+        "benefit": "stretches the eye muscles and relieves tension after reading."
+      },
+      "leftRight": {
+        "name": "Left and right",
+        "desc": "Move your gaze smoothly from side to side.",
+        "how": "Keep your head still. Look to the far left, then to the far right. Repeat 8 times.",
+        "benefit": "trains the side muscles of the eye."
+      },
+      "diagonal": {
+        "name": "Diagonals",
+        "desc": "Your gaze moves along the diagonals.",
+        "how": "Look up-left, then down-right. Then up-right and down-left. Repeat 6 times.",
+        "benefit": "works every group of eye muscles."
+      },
+      "circles": {
+        "name": "Circles",
+        "desc": "Draw a big circle with your eyes.",
+        "how": "Slowly move your gaze around a circle: 4 circles clockwise and 4 counter-clockwise.",
+        "benefit": "improves eye mobility and blood flow."
+      },
+      "figure8": {
+        "name": "Figure eight",
+        "desc": "Draw a sideways eight — the infinity sign — with your eyes.",
+        "how": "Follow the star as it draws a figure eight. Move smoothly, without jerks.",
+        "benefit": "develops coordination of eye movements."
+      },
+      "blink": {
+        "name": "Blinking",
+        "desc": "Fast blinking and squeezing.",
+        "how": "Blink quickly and lightly for 10 seconds, then squeeze your eyes shut for 3 seconds and open them wide. Repeat.",
+        "benefit": "moisturises the eyes — especially useful after screen time."
+      },
+      "nearFar": {
+        "name": "Near and far",
+        "desc": "Switch focus from a near object to a far one.",
+        "how": "Hold your finger 30 cm from your face and look at it for 4 seconds. Then look at something far away out of the window. Repeat 5 times.",
+        "benefit": "trains accommodation — the eye’s ability to focus."
+      },
+      "palming": {
+        "name": "Palming",
+        "desc": "Rest for your eyes in the dark under warm palms.",
+        "how": "Rub your palms, cup them and cover your eyes without pressing. Breathe slowly for 40 seconds and imagine something pleasant.",
+        "benefit": "relaxes the eyes and relieves fatigue."
+      }
+    }
   }
 }

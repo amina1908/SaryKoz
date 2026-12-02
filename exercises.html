@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.exercises">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="exercises.eyebrow"></span>
+      <h1 data-i18n="exercises.title"></h1>
+      <p class="lead" data-i18n="exercises.lead"></p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="card mb-2">
+        <div class="flex-between">
+          <label class="voice-toggle"><input type="checkbox" id="voice" checked> <span data-i18n="exercises.voice"></span></label>
+          <span class="small muted" id="voice-status"></span>
+        </div>
+        <ul class="small muted mt-1 mb-0" style="padding-left:18px">
+          <li data-i18n="exercises.rule1"></li>
+          <li data-i18n="exercises.rule2"></li>
+          <li data-i18n="exercises.rule3"></li>
+        </ul>
+      </div>
+
+      <div class="ex-grid" id="list"></div>
+
+      <div class="mt-3" data-disclaimer></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/exercises.js"></script>
+</body>
+</html>
