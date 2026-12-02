@@ -788,5 +788,45 @@
       "security": "The browser blocked the connection (HTTPS required)",
       "format": "Invalid data format"
     }
+  },
+  "team": {
+    "eyebrow": "About",
+    "title": "The SaryKoz team",
+    "lead": "We are school students who want eye problems to be noticed in time. We are building both the device and this platform ourselves.",
+    "missionT": "Mission",
+    "mission": "Make eye check-ups simple, affordable and habitual for every student and every family.",
+    "ideaT": "The idea",
+    "idea": "“Sary köz” means “yellow eye” in Kazakh. Yellowing of the sclera is one of the signs our device can notice.",
+    "planT": "Goal",
+    "plan": "Bring the prototype to trials in the school medical office and connect a cloud database.",
+    "membersTitle": "Our team",
+    "mentorsTitle": "Mentors and advisors",
+    "namePlaceholder": "First Last",
+    "roles": {
+      "lead": "Team captain, project idea",
+      "hardware": "Electronics and device case",
+      "software": "Programming and website",
+      "design": "Design and character",
+      "research": "Research and testing",
+      "pitch": "Pitch and social media",
+      "mentor": "Academic supervisor",
+      "medical": "Medical advisor"
+    },
+    "roadmapTitle": "Roadmap",
+    "r1t": "Idea and research",
+    "r1": "We studied students’ eye problems and the signs that can be noticed from an eye photo.",
+    "r2t": "Prototype",
+    "r2": "Building the device: camera, LED light, microcontroller, Bluetooth/USB.",
+    "r3t": "Platform",
+    "r3": "This website: diary, checklist, exercises, tasks and a pet in 3 languages.",
+    "r4t": "Trials",
+    "r4": "Calibrating the values with medical experts and testing at school.",
+    "contactsTitle": "Contacts",
+    "contactsText": "Questions, ideas or want to invite us to a competition? Write to us!",
+    "school": "School: [school name, city]",
+    "formName": "Your name",
+    "formMsg": "Message",
+    "formSend": "Send by email",
+    "formNote": "Your email app will open with a ready message."
   }
 }
