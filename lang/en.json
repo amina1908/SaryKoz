@@ -182,5 +182,253 @@
       "badCredentials": "Wrong email or password.",
       "emailTaken": "An account with this email already exists. Try signing in."
     }
+  },
+  "symptoms": {
+    "eyebrow": "Checklist",
+    "title": "What bothers your eyes?",
+    "lead": "Tick everything you notice. We will give gentle tips and tell you when it is worth seeing a doctor. This is not a diagnosis.",
+    "groups": {
+      "look": "How the eyes look",
+      "feel": "Sensations",
+      "vision": "Vision",
+      "habits": "Fatigue and habits",
+      "body": "General wellbeing"
+    },
+    "durationQ": "How long has this been going on?",
+    "duration": {
+      "today": "Today",
+      "days": "A few days",
+      "week": "Over a week",
+      "month": "Over a month"
+    },
+    "eyesQ": "Which eyes?",
+    "eyes": {
+      "one": "One eye",
+      "both": "Both eyes"
+    },
+    "noteLabel": "Note (optional)",
+    "notePh": "e.g. after playing on my phone for a long time, on a windy day…",
+    "selected": "selected",
+    "reset": "Reset",
+    "submit": "Get tips",
+    "resultTitle": "Your recommendations",
+    "tipsTitle": "Tips for what you selected",
+    "generalTitle": "Good for everyone",
+    "redFlagsTitle": "See a doctor urgently if…",
+    "toExercises": "Do eye exercises",
+    "toDiary": "Open diary",
+    "signupToSave": "Sign up to save your results",
+    "savedToDiary": "Result saved to your diary",
+    "notDiagnosis": "This checklist does not diagnose or prescribe treatment. Recommendations are general and based on simple rules.",
+    "badge": {
+      "doctor": "see doctor",
+      "urgent": "urgent"
+    },
+    "levels": {
+      "ok": {
+        "title": "You didn’t select anything",
+        "text": "Great! Keep caring for your eyes: take breaks, do exercises and scan your eyes regularly."
+      },
+      "watch": {
+        "title": "Your eyes could use a little care",
+        "text": "Try the tips below and watch for a couple of days. If it gets worse or doesn’t go away, see a doctor."
+      },
+      "doctor": {
+        "title": "We recommend seeing a doctor",
+        "text": "Some of the signs you selected are best discussed with an eye doctor or GP. Book an appointment soon."
+      },
+      "urgent": {
+        "title": "Please get medical help as soon as possible",
+        "text": "Your answers include “red flags”. Tell an adult and see a doctor today, or call emergency services (103 / 112)."
+      }
+    },
+    "reasons": {
+      "redFlag": "A sign that needs urgent attention was selected.",
+      "doctorSymptom": "A sign that is best shown to a doctor was selected.",
+      "jaundice": "Yellow eyes together with yellow skin need a quick check by a doctor.",
+      "lenses": "With contact lenses, redness, pain or light sensitivity can be a sign of infection.",
+      "redPainLight": "Redness with pain and light sensitivity needs an urgent check.",
+      "longDuration": "Symptoms have lasted more than a week.",
+      "many": "Many signs were selected at once.",
+      "blurryLong": "Blurred vision for over a month — worth having your eyesight checked."
+    },
+    "generalTips": [
+      "20-20-20 rule: every 20 minutes look into the distance for 20 seconds.",
+      "Keep screens at arm’s length and slightly below eye level.",
+      "Drink enough water and sleep 8–10 hours.",
+      "Don’t rub your eyes and wash your hands often.",
+      "Spend time outdoors — it’s good for your eyesight.",
+      "Have your eyes checked by an eye doctor once a year."
+    ],
+    "redFlags": [
+      "Sudden loss or sharp worsening of vision",
+      "Flashes of light, a “curtain” or many new floaters",
+      "Severe eye pain",
+      "Eye injury or chemicals in the eye (rinse with water for 15 minutes first)",
+      "Double vision",
+      "Yellow eyes and skin, dark urine, weakness"
+    ],
+    "items": {
+      "yellow": {
+        "name": "Yellow whites of the eyes",
+        "hint": "Yellowish sclera",
+        "tip": "Yellow sclera may be linked to high bilirubin. No need to panic, but it is worth doing a blood test and seeing a doctor. Track the “yellowness” value in SaryKoz."
+      },
+      "redness": {
+        "name": "Redness",
+        "hint": "Visible red vessels",
+        "tip": "Rest your eyes from screens, don’t rub them; a cool compress can help. If redness lasts 2–3 days, see a doctor."
+      },
+      "swelling": {
+        "name": "Swollen eyelids",
+        "hint": "Puffy lids",
+        "tip": "Cool compress for 5–10 minutes, enough sleep and less salty food in the evening. If swelling is severe or painful, see a doctor."
+      },
+      "discharge": {
+        "name": "Eye discharge",
+        "hint": "Mucus or pus",
+        "tip": "Discharge often happens with conjunctivitis. Don’t touch your eyes, use your own towel and see a doctor."
+      },
+      "crust": {
+        "name": "Crusty lashes in the morning",
+        "hint": "Lashes stick together",
+        "tip": "Gently clean eyelids with warm boiled water and a clean cotton pad. If it keeps happening, see a doctor."
+      },
+      "stye": {
+        "name": "Bump or stye on the eyelid",
+        "hint": "Sore spot at the lid edge",
+        "tip": "Warm compresses 3–4 times a day. Never squeeze it! If it lasts more than a week, see a doctor."
+      },
+      "bloodspot": {
+        "name": "Red spot on the white of the eye",
+        "hint": "Looks like a “burst vessel”",
+        "tip": "Usually goes away by itself in 1–2 weeks. If it came after a hit, hurts or keeps coming back, see a doctor."
+      },
+      "dryness": {
+        "name": "Dry eyes",
+        "hint": "Eyes feel dry",
+        "tip": "Blink more, take screen breaks, air the room and drink water. Use moisturising drops only on advice of a doctor or pharmacist."
+      },
+      "burning": {
+        "name": "Burning",
+        "hint": "Eyes feel “on fire”",
+        "tip": "Rinse your eyes with clean water and rest from screens. If burning comes after chemicals, rinse for 15 minutes and see a doctor urgently."
+      },
+      "itching": {
+        "name": "Itching",
+        "hint": "You want to rub your eyes",
+        "tip": "Don’t rub. Itching is often allergic (pollen, dust, pets) — a cool compress and damp cleaning help. If it happens often, see a doctor."
+      },
+      "gritty": {
+        "name": "Gritty, sandy feeling",
+        "hint": "As if something got in",
+        "tip": "Blink several times and rinse with clean water. If the feeling stays, a doctor should check for a foreign body."
+      },
+      "tearing": {
+        "name": "Watery eyes",
+        "hint": "Eyes keep tearing",
+        "tip": "Can be caused by wind, cold, allergy or fatigue. Wear glasses in the wind and take breaks. If tears come with discharge, see a doctor."
+      },
+      "light": {
+        "name": "Light sensitivity",
+        "hint": "Bright light is unpleasant",
+        "tip": "Wear sunglasses outdoors and lower screen brightness. If it is severe and painful, see a doctor urgently."
+      },
+      "pain": {
+        "name": "Eye pain",
+        "hint": "The eye or behind it hurts",
+        "tip": "Eye pain is a reason to see a doctor. If the pain is strong or sudden, get help today."
+      },
+      "blurry": {
+        "name": "Blurred vision",
+        "hint": "The picture isn’t sharp",
+        "tip": "Often caused by fatigue and dryness. Blink and do the exercises. If it doesn’t go away after rest, have your eyes checked."
+      },
+      "farBlur": {
+        "name": "Hard to see the board",
+        "hint": "Blurry at a distance",
+        "tip": "This may be a sign of short-sightedness. Book an eye test — you may need glasses."
+      },
+      "halos": {
+        "name": "Halos around lights",
+        "hint": "Rings around lamps",
+        "tip": "Halos are worth discussing with an eye doctor, especially if they are new or come with pain."
+      },
+      "floaters": {
+        "name": "Floaters",
+        "hint": "Drifting dots and threads",
+        "tip": "A few floaters are common. If there are suddenly many more, see a doctor urgently."
+      },
+      "night": {
+        "name": "Poor vision in the dark",
+        "hint": "Dusk, evening",
+        "tip": "Tell your eye doctor about it. Use enough light when reading."
+      },
+      "double": {
+        "name": "Double vision",
+        "hint": "Objects appear doubled",
+        "tip": "Sudden double vision is a reason to seek medical help urgently."
+      },
+      "flashes": {
+        "name": "Flashes of light",
+        "hint": "Lightning, sparks, a “curtain”",
+        "tip": "Flashes or a “curtain” can be serious. See a doctor today."
+      },
+      "suddenLoss": {
+        "name": "Suddenly seeing worse",
+        "hint": "Sharp worsening",
+        "tip": "Sudden vision loss is an emergency. Get medical help immediately (103 / 112)."
+      },
+      "fatigue": {
+        "name": "Tired eyes",
+        "hint": "Heavy, want to close them",
+        "tip": "Do the eye exercises and palming. Follow the 20-20-20 rule and get enough sleep."
+      },
+      "twitch": {
+        "name": "Eyelid twitching",
+        "hint": "The lid flickers",
+        "tip": "Usually linked to fatigue, stress, lack of sleep or too much caffeine. Rest and sleep well. If it lasts over 2 weeks, see a doctor."
+      },
+      "headache": {
+        "name": "Headache after reading or screens",
+        "hint": "Forehead or temples hurt",
+        "tip": "Check lighting and screen distance, take breaks. Frequent headaches are a reason to test your eyesight."
+      },
+      "squint": {
+        "name": "I often squint",
+        "hint": "To see better",
+        "tip": "Squinting is a way to see more sharply — a sign it’s time to get your eyes checked."
+      },
+      "screen": {
+        "name": "Over 6 hours of screen time a day",
+        "hint": "Phone, computer, TV",
+        "tip": "Set break timers, turn on night mode in the evening and avoid using your phone in the dark."
+      },
+      "lenses": {
+        "name": "I wear contact lenses",
+        "hint": "Any lenses",
+        "tip": "Follow replacement schedules, never sleep or swim in lenses. With redness or pain, remove the lenses and see a doctor."
+      },
+      "yellowSkin": {
+        "name": "Yellowish skin or dark urine",
+        "hint": "Together with yellow eyes",
+        "tip": "This may be related to the liver. Be sure to tell an adult and see a doctor."
+      },
+      "fever": {
+        "name": "Fever, runny nose",
+        "hint": "Like a cold",
+        "tip": "Conjunctivitis often comes with a cold. Rest, wash your hands and see a doctor."
+      },
+      "injury": {
+        "name": "Hit or injury to the eye",
+        "hint": "Ball, stick, fall",
+        "tip": "Don’t rub or press on the eye. Seek medical help urgently."
+      },
+      "chemical": {
+        "name": "Chemicals got in the eye",
+        "hint": "Cleaner, paint, glue",
+        "tip": "Immediately rinse the eye with running water for at least 15 minutes and get help urgently."
+      }
+    }
   }
 }

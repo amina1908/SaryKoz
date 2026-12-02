@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.symptoms">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="symptoms.eyebrow"></span>
+      <h1 data-i18n="symptoms.title"></h1>
+      <p class="lead" data-i18n="symptoms.lead"></p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div data-disclaimer class="mb-2"></div>
+
+      <form id="survey" novalidate>
+        <div id="groups"></div>
+
+        <div class="card mt-2">
+          <div class="grid grid-2">
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend style="font-weight:800;margin-bottom:8px" data-i18n="symptoms.durationQ"></legend>
+              <div class="chips" id="duration">
+                <button type="button" class="chip" data-v="today" aria-pressed="false" data-i18n="symptoms.duration.today"></button>
+                <button type="button" class="chip" data-v="days" aria-pressed="true" data-i18n="symptoms.duration.days"></button>
+                <button type="button" class="chip" data-v="week" aria-pressed="false" data-i18n="symptoms.duration.week"></button>
+                <button type="button" class="chip" data-v="month" aria-pressed="false" data-i18n="symptoms.duration.month"></button>
+              </div>
+            </fieldset>
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend style="font-weight:800;margin-bottom:8px" data-i18n="symptoms.eyesQ"></legend>
+              <div class="chips" id="eyes">
+                <button type="button" class="chip" data-v="one" aria-pressed="false" data-i18n="symptoms.eyes.one"></button>
+                <button type="button" class="chip" data-v="both" aria-pressed="true" data-i18n="symptoms.eyes.both"></button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field mt-2">
+            <label for="note" data-i18n="symptoms.noteLabel"></label>
+            <textarea id="note" maxlength="500" data-i18n-placeholder="symptoms.notePh"></textarea>
+          </div>
+        </div>
+
+        <div class="sticky-bar">
+          <span><b id="count">0</b> <span data-i18n="symptoms.selected"></span></span>
+          <div class="flex">
+            <button type="button" class="btn btn-sm btn-light" id="reset" data-i18n="symptoms.reset"></button>
+            <button type="submit" class="btn btn-sm btn-accent" data-i18n="symptoms.submit"></button>
+          </div>
+        </div>
+      </form>
+
+      <div id="result" class="mt-4 hidden" tabindex="-1"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/symptoms.js"></script>
+</body>
+</html>

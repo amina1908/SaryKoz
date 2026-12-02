@@ -216,7 +216,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 12px 22px; border-radius: 14px; border: 2px solid transparent;
   font-weight: 800; font-size: 1rem; cursor: pointer; text-align: center; line-height: 1.2;
-  transition: transform .12s, box-shadow .15s, background .15s; white-space: nowrap;
+  transition: transform .12s, box-shadow .15s, background .15s;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn:active { transform: translateY(1px); }
