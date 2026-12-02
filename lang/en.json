@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "home": "Home",
+    "register": "Sign in & sign up",
+    "symptoms": "Symptom checklist",
+    "diary": "Eye diary",
+    "exercises": "Eye exercises",
+    "tasks": "Daily tasks",
+    "pet": "My pet",
+    "device": "Connect device",
+    "team": "Team & contacts"
+  },
+  "nav": {
+    "home": "Home",
+    "symptoms": "Checklist",
+    "exercises": "Exercises",
+    "tasks": "Tasks",
+    "pet": "Pet",
+    "diary": "Diary",
+    "device": "Device",
+    "team": "Team",
+    "login": "Sign in",
+    "account": "Account",
+    "menu": "Menu",
+    "close": "Close",
+    "main": "Main menu",
+    "language": "Language"
+  },
+  "footer": {
+    "about": "SaryKoz is an eye-scanning device and a platform for everyday eye care.",
+    "platform": "Platform",
+    "project": "Project",
+    "contacts": "Contacts",
+    "forDevs": "For developers: data format",
+    "school": "School project",
+    "made": "Made with love 💜💛"
+  },
+  "disclaimer": {
+    "title": "Important",
+    "text": "SaryKoz does not replace a consultation with a doctor.",
+    "short": "SaryKoz does not replace a consultation with a doctor. Information on this site is for educational purposes only."
+  },
+  "gate": {
+    "title": "Please sign in first",
+    "text": "This section stores your personal data. Sign in or create an account in a minute.",
+    "login": "Sign in",
+    "signup": "Sign up"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "close": "Close",
+    "loading": "Loading…",
+    "coins": "coins",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "error": "Something went wrong. Please try again.",
+    "copy": "Copy",
+    "copied": "Copied!"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "School project · Hardware + Web",
+      "title": "<span class=\"hl\">Smart</span> care for your eyes",
+      "lead": "SaryKoz is a compact device that scans your eye in under a minute. It notices yellowing of the sclera, redness, dryness and other signs, and saves the result to your personal diary.",
+      "cta": "Sign up for free",
+      "cta2": "Take the checklist",
+      "b1": "🌍 3 languages",
+      "b2": "📱 Phone-friendly",
+      "b3": "🔒 Your data, your control"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Eye problems are often noticed too late",
+      "lead": "Many signs appear without pain, so people ignore them and see a doctor late.",
+      "p1t": "Yellow sclera",
+      "p1": "Yellowing of the whites of the eyes can be a sign of high bilirubin in the blood — a reason to check the liver and blood.",
+      "p2t": "Hours of screen time",
+      "p2": "Students spend many hours a day in front of screens. This leads to dryness, fatigue and blurred vision.",
+      "p3t": "Late visits",
+      "p3": "Conjunctivitis, eyelid twitching, redness — many signs are ignored with the thought “it will pass”."
+    },
+    "stats": {
+      "bn": "bn",
+      "min": "min",
+      "s1": "people worldwide live with a vision impairment (WHO)",
+      "s2": "rule: every 20 minutes look 20 feet away for 20 seconds",
+      "s3": "is all one SaryKoz scan takes"
+    },
+    "solution": {
+      "eyebrow": "Our solution",
+      "title": "Device + platform = everyday care",
+      "lead": "We are building our own device, and this website is the platform for its users.",
+      "s1t": "Scan",
+      "s1": "The device takes a photo of the eye under soft LED light and measures key indicators.",
+      "s2t": "Analyse",
+      "s2": "Yellowness, redness, moisture and blink rate are rated on a 0–100 scale.",
+      "s3t": "Diary",
+      "s3": "Results go straight to your personal account, and charts show how they change.",
+      "s4t": "Care",
+      "s4": "Exercises, daily tasks and a virtual pet help build healthy habits."
+    },
+    "device": {
+      "eyebrow": "The device",
+      "title": "SaryKoz scanner",
+      "lead": "A compact, safe and affordable device for school, home or a medical office.",
+      "f1t": "Camera and light",
+      "f1": "A macro camera and soft LEDs take a clear picture of the eye.",
+      "f2t": "Measurements",
+      "f2": "Sclera colour, vessel redness, eye surface moisture.",
+      "f3t": "Connectivity",
+      "f3": "Connects to the website via Bluetooth Low Energy or USB.",
+      "f4t": "Private data",
+      "f4": "Results are stored only in your account.",
+      "cta": "Connect the device",
+      "detects": "Signs the device helps to notice",
+      "d1": "Yellow sclera (bilirubin)",
+      "d2": "Dry eyes",
+      "d3": "Redness",
+      "d4": "Signs of conjunctivitis",
+      "d5": "Eyelid twitching",
+      "d6": "Eye strain",
+      "proto": "The prototype is in development. A demo mode is available on the site."
+    },
+    "platform": {
+      "eyebrow": "Platform",
+      "title": "What’s inside?",
+      "symptoms": "Tick what bothers you and get gentle recommendations.",
+      "diary": "Scan history, charts and notes in one place.",
+      "exercises": "8 exercises with an animated cartoon eye and voice guidance.",
+      "tasks": "Earn coins for daily check-ups and tasks.",
+      "pet": "A virtual friend that grows when you take care of your eyes.",
+      "device": "Connect via Bluetooth or USB, or try demo mode."
+    },
+    "cta": {
+      "title": "Start caring for your eyes today",
+      "text": "Sign up, complete your first task and wake up your pet!",
+      "btn": "Sign up"
+    }
+  }
+}

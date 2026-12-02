@@ -1,0 +1,9 @@
+{
+  "name": "SaryKoz",
+  "short_name": "SaryKoz",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf9ff",
+  "theme_color": "#4b22a8",
+  "icons": [{ "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
