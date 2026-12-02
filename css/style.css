@@ -570,3 +570,6 @@ pre.code .k { color: var(--yellow-400); }
 .grid > *, .task-list > * { min-width: 0; }
 .task .t-reward { white-space: normal; flex-wrap: wrap; }
 .task > .btn, .task > .badge { flex: none; }
+.task .t-body small { display: block; line-height: 1.35; }
+.task .t-reward { display: flex; margin-top: 4px; }
+@media (max-width: 480px) { .task { flex-wrap: wrap; } .task .t-body { flex: 1 1 60%; } .task > .btn, .task > .badge { margin-left: 56px; } }
