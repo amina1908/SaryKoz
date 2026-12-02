@@ -96,8 +96,22 @@ export async function ensureAllLangs() {
   await Promise.all(LANGS.map(fetchDict));
 }
 
-export function formatDate(value, opts = { dateStyle: 'medium', timeStyle: 'short' }) {
+const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+
+/**
+ * Formats a date. style: 'long' (date + time), 'date' (date only), 'short' (day + month).
+ * Kazakh is formatted manually because some browsers ship without Kazakh locale data.
+ */
+export function formatDate(value, style = 'long') {
   const d = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
+  const z = (n) => String(n).padStart(2, '0');
+  if (getLang() === 'kk') {
+    const day = `${d.getDate()} ${KK_MONTHS[d.getMonth()]}`;
+    if (style === 'short') return `${d.getDate()} ${KK_MONTHS[d.getMonth()].slice(0, 3)}`;
+    if (style === 'date') return `${d.getFullYear()} ж. ${day}`;
+    return `${d.getFullYear()} ж. ${day}, ${z(d.getHours())}:${z(d.getMinutes())}`;
+  }
+  const opts = style === 'short' ? { day: 'numeric', month: 'short' } : style === 'date' ? { dateStyle: 'medium' } : { dateStyle: 'medium', timeStyle: 'short' };
   try { return new Intl.DateTimeFormat(getLocale(), opts).format(d); } catch (_) { return d.toLocaleString(); }
 }

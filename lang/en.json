@@ -430,5 +430,65 @@
         "tip": "Immediately rinse the eye with running water for at least 15 minutes and get help urgently."
       }
     }
+  },
+  "metrics": {
+    "scleraYellowness": "Sclera yellowness",
+    "redness": "Redness",
+    "moisture": "Moisture",
+    "blinkRate": "Blink rate",
+    "lidTwitch": "Eyelid twitch",
+    "perMin": "per min",
+    "status": {
+      "ok": "normal",
+      "watch": "watch",
+      "high": "pay attention"
+    }
+  },
+  "diary": {
+    "eyebrow": "Personal account",
+    "title": "Eye diary",
+    "hello": "Hi, {name}! 👋",
+    "lead": "Scan results from your device, your notes and checklists are collected here.",
+    "newScan": "New scan",
+    "chartTitle": "How your values change",
+    "chartHint": "Scale 0–100. Tap or hover the chart to see values. Yellowness and redness — lower is better; moisture — higher is better.",
+    "all": "All",
+    "scansTitle": "Scan history",
+    "surveysTitle": "Checklist results",
+    "newSurvey": "Take checklist",
+    "streak": "Day streak",
+    "scansTotal": "Scans: {n}",
+    "noData": "no data",
+    "noDataRange": "No data for this period",
+    "emptyScans": "No scans yet. Connect the device or try demo mode.",
+    "emptySurveys": "You haven’t taken the checklist yet.",
+    "photo": "Eye photo",
+    "note": "Note",
+    "notePh": "How did you feel? How long did you sleep?",
+    "source": {
+      "device": "device",
+      "demo": "demo",
+      "manual": "manual"
+    },
+    "eye": {
+      "left": "Left eye",
+      "right": "Right eye",
+      "both": "Both eyes"
+    },
+    "level": {
+      "ok": "all good",
+      "watch": "watch",
+      "doctor": "see doctor",
+      "urgent": "urgent"
+    },
+    "nothingSelected": "Nothing selected",
+    "confirmDelete": "Delete this scan?",
+    "dataTitle": "My data",
+    "dataText": "Download your data or add a 14-day demo history to see how the charts work.",
+    "exportJson": "Download JSON",
+    "exportCsv": "Download CSV (Excel)",
+    "demoData": "Add demo history",
+    "demoAdded": "14 demo scans added",
+    "showAll": "Show all ({n})"
   }
 }

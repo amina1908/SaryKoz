@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaryKoz</title>
+  <meta name="theme-color" content="#4b22a8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="meta.diary">
+<main>
+  <section class="page-hero">
+    <div class="container flex-between">
+      <div>
+        <span class="eyebrow" data-i18n="diary.eyebrow"></span>
+        <h1 id="hello" data-i18n="diary.title"></h1>
+        <p class="lead" data-i18n="diary.lead"></p>
+      </div>
+      <a class="btn btn-accent" href="device.html" data-i18n="diary.newScan"></a>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container" id="root">
+      <div data-disclaimer class="mb-2"></div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="card mt-3">
+        <div class="card-title">
+          <h2 style="font-size:1.25rem" data-i18n="diary.chartTitle"></h2>
+          <div class="chips" id="range">
+            <button type="button" class="chip" data-v="7" aria-pressed="true">7</button>
+            <button type="button" class="chip" data-v="30" aria-pressed="false">30</button>
+            <button type="button" class="chip" data-v="0" aria-pressed="false" data-i18n="diary.all"></button>
+          </div>
+        </div>
+        <p class="small muted" data-i18n="diary.chartHint"></p>
+        <div class="chart-wrap" id="chart"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="grid grid-2 mt-3" style="align-items:start">
+        <div class="card">
+          <div class="card-title"><h2 style="font-size:1.25rem" data-i18n="diary.scansTitle"></h2><span class="badge" id="scan-count">0</span></div>
+          <div class="scan-cards" id="scans"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2 style="font-size:1.25rem" data-i18n="diary.surveysTitle"></h2><a class="btn btn-sm btn-ghost" href="symptoms.html" data-i18n="diary.newSurvey"></a></div>
+          <div class="scan-cards" id="surveys"></div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-title"><h2 style="font-size:1.25rem" data-i18n="diary.dataTitle"></h2></div>
+        <p class="small muted" data-i18n="diary.dataText"></p>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-ghost" type="button" id="export-json" data-i18n="diary.exportJson"></button>
+          <button class="btn btn-sm btn-ghost" type="button" id="export-csv" data-i18n="diary.exportCsv"></button>
+          <button class="btn btn-sm btn-ghost" type="button" id="demo-data" data-i18n="diary.demoData"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/diary.js"></script>
+</body>
+</html>
