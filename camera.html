@@ -11,12 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .cam-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-    .cam-card { padding: 0; overflow: hidden; }
-    .cam-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #1b1035; }
-    .cam-card .cam-meta { padding: 12px 14px; font-size: .92rem; line-height: 1.5; }
-  </style>
 </head>
 <body data-title="meta.camera">
 <main>
@@ -29,30 +23,7 @@
   </section>
   <section class="section-sm">
     <div class="container">
-      <div class="card" id="connect-card">
-        <form id="connect-form" class="grid grid-2" style="align-items:end" autocomplete="off">
-          <div class="field">
-            <label for="server-url" data-i18n="camera.server"></label>
-            <input id="server-url" type="url" required placeholder="https://name.pythonanywhere.com">
-            <div class="hint" data-i18n="camera.serverHint"></div>
-          </div>
-          <div class="field">
-            <label for="server-pass" data-i18n="camera.password"></label>
-            <input id="server-pass" type="password" required autocomplete="current-password">
-            <div class="hint" data-i18n="camera.passwordHint"></div>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" type="submit" data-i18n="camera.connect"></button>
-            <button class="btn btn-ghost hidden" type="button" id="disconnect" data-i18n="camera.disconnect"></button>
-          </div>
-        </form>
-      </div>
-
-      <div class="alert alert-info mt-2 hidden" id="status"><span class="a-ico">📷</span><p id="status-text"></p></div>
-
-      <div class="cam-grid mt-3" id="photos"></div>
-
-      <div class="alert alert-warn mt-3"><span class="a-ico">🔒</span><p data-i18n="camera.privacy"></p></div>
+      <div id="camera-feed"></div>
       <div class="mt-3" data-disclaimer></div>
     </div>
   </section>
