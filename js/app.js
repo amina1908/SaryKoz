@@ -13,6 +13,7 @@ export const NAV = [
   { href: 'pet.html', key: 'nav.pet', ico: '🐣', bottom: true },
   { href: 'diary.html', key: 'nav.diary', ico: '📊', bottom: true },
   { href: 'device.html', key: 'nav.device', ico: '🔌' },
+  { href: 'camera.html', key: 'nav.camera', ico: '📷' },
   { href: 'team.html', key: 'nav.team', ico: '👥' },
 ];
 
