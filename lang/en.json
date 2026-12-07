@@ -8,7 +8,8 @@
     "tasks": "Daily tasks",
     "pet": "My pet",
     "device": "Connect device",
-    "team": "Team & contacts"
+    "team": "Team & contacts",
+    "camera": "Camera photos"
   },
   "nav": {
     "home": "Home",
@@ -24,7 +25,8 @@
     "menu": "Menu",
     "close": "Close",
     "main": "Main menu",
-    "language": "Language"
+    "language": "Language",
+    "camera": "Camera"
   },
   "footer": {
     "about": "SaryKoz is an eye-scanning device and a platform for everyday eye care.",
@@ -828,5 +830,29 @@
     "formMsg": "Message",
     "formSend": "Send by email",
     "formNote": "Your email app will open with a ready message."
+  },
+  "camera": {
+    "eyebrow": "ESP32-CAM",
+    "title": "Camera photos",
+    "lead": "Pictures the SaryKoz camera uploaded to the server, with time and light level from the BH1750 sensors.",
+    "server": "Server address",
+    "serverHint": "For example https://name.pythonanywhere.com (no trailing /).",
+    "password": "Password",
+    "passwordHint": "Viewing password (VIEW_PASSWORD). Kept only in this tab.",
+    "connect": "Show photos",
+    "disconnect": "Log out",
+    "connecting": "Connecting to the server…",
+    "connected": "Connected. Latest photos: {n}. Refreshes every 10 seconds.",
+    "empty": "Connected, but there are no photos yet. Turn on the camera.",
+    "badPassword": "Wrong password.",
+    "offline": "Server unreachable ({err}). Check the address and that the server is running.",
+    "photo": "Photo",
+    "device": "Camera",
+    "sensorA": "Sensor A",
+    "sensorB": "Sensor B",
+    "lux": "lx",
+    "noData": "no data",
+    "imgError": "Could not load the photo",
+    "privacy": "Eye photos are personal data. Take them only with the person's consent and do not share the password. This is a data-collection prototype, not a diagnosis."
   }
 }
