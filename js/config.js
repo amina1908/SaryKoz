@@ -31,6 +31,11 @@ export const config = {
     rxCharUUID: '6e400002-b5a3-f393-e0a9-e50e24dcca9e',    // site -> device (write)
   },
 
+  /** Photo server that ESP32-CAM uploads to (stage4/server, Flask on PythonAnywhere). */
+  camera: {
+    serverUrl: 'https://sarykoz.pythonanywhere.com',
+  },
+
   /** USB serial settings. */
   serial: {
     baudRate: 115200,

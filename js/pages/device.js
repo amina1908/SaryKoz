@@ -4,6 +4,7 @@ import { storage } from '../storage.js';
 import { DeviceConnection, support } from '../device.js';
 import { METRIC_KEYS, METRICS, metricStatus } from '../scan-format.js';
 import { completeTask } from '../game.js';
+import { mountCameraFeed } from '../camera-feed.js';
 
 const $ = (id) => document.getElementById(id);
 let conn; let state = 'disconnected';
@@ -91,6 +92,7 @@ async function connect(kind) {
 
 async function main() {
   await boot();
+  mountCameraFeed(document.getElementById('camera-feed'));
   $('guest-note').classList.toggle('hidden', !!storage.currentUser());
   $('example').textContent = JSON.stringify(EXAMPLE, null, 2);
   $('manual').value = JSON.stringify({ ...EXAMPLE, image: undefined, timestamp: new Date().toISOString() });

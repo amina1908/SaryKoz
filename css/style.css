@@ -573,3 +573,9 @@ pre.code .k { color: var(--yellow-400); }
 .task .t-body small { display: block; line-height: 1.35; }
 .task .t-reward { display: flex; margin-top: 4px; }
 @media (max-width: 480px) { .task { flex-wrap: wrap; } .task .t-body { flex: 1 1 60%; } .task > .btn, .task > .badge { margin-left: 56px; } }
+
+/* camera feed (js/camera-feed.js) */
+.cam-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.cam-card { padding: 0; overflow: hidden; }
+.cam-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #1b1035; }
+.cam-card .cam-meta { padding: 12px 14px; font-size: .92rem; line-height: 1.5; }
