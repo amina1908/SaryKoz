@@ -853,6 +853,19 @@
     "lux": "lx",
     "noData": "no data",
     "imgError": "Could not load the photo",
-    "privacy": "Eye photos are personal data. Take them only with the person's consent and do not share the password. This is a data-collection prototype, not a diagnosis."
+    "privacy": "Eye photos are personal data. Take them only with the person's consent and do not share the password. This is a data-collection prototype, not a diagnosis.",
+    "captureTitle": "Photograph the eye",
+    "captureHint": "Bring the eye to the camera: centred in the frame, even light, no flash. Press the button and stay still for a couple of seconds.",
+    "captureBtn": "📸 Photograph the eye",
+    "captureSending": "Sending the command to the camera…",
+    "captureWait": "Waiting for the camera (it checks for commands every 2 seconds)…",
+    "captureTaking": "The camera is taking and uploading the photo…",
+    "captureNoCamera": "The camera did not answer within 45 seconds. Check that it is on, connected to Wi-Fi and running the photo-on-button sketch.",
+    "noSclera": "The white of the eye was not found in the photo. Bring the eye closer, keep it centred and use even light.",
+    "analysisNote": "Numbers are computed from the colour in the photo. The scale is not calibrated yet; this is not a diagnosis.",
+    "warn": {
+      "too_dark": "Too dark, add more light.",
+      "too_bright": "Too bright, the light washes out the frame."
+    }
   }
 }

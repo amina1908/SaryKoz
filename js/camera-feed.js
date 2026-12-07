@@ -8,9 +8,12 @@
  *
  * Usage: mountCameraFeed(document.getElementById('camera-feed'))
  */
-import { esc } from './app.js';
+import { esc, toast } from './app.js';
 import { t, formatDate, applyTranslations } from './i18n.js';
 import { config } from './config.js';
+import { storage } from './storage.js';
+import { normalizeScan, METRIC_KEYS, metricStatus } from './scan-format.js';
+import { completeTask } from './game.js';
 
 const URL_KEY = 'sarykoz.camera.url';
 const PASS_KEY = 'sarykoz.camera.pass';
@@ -24,7 +27,23 @@ function authHeader(pass) {
   return `Basic ${btoa(bin)}`;
 }
 
-const serverUrl = () => (localStorage.getItem(URL_KEY) || config.camera?.serverUrl || '').replace(/\/+$/, '');
+const DEFAULT_SERVER = 'https://sarykoz.pythonanywhere.com';
+const serverUrl = () => (localStorage.getItem(URL_KEY) || config.camera?.serverUrl || DEFAULT_SERVER).replace(/\/+$/, '');
+const CAPTURE_TIMEOUT_MS = 45000;
+const CAPTURE_POLL_MS = 1500;
+
+/** Shrinks a photo blob to a small JPEG data URL (for the Eye diary). */
+async function blobToSmallDataUrl(blob, maxSide = 360) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.8);
+  } finally { URL.revokeObjectURL(url); }
+}
 
 export function mountCameraFeed(root) {
   let timer = null;
@@ -50,6 +69,18 @@ export function mountCameraFeed(root) {
         </details>
       </form>
       <div class="alert alert-info mt-2 hidden" data-cf="status"><span class="a-ico">📷</span><p data-cf="status-text"></p></div>
+      <div class="card mt-2 hidden" data-cf="capture" style="background:var(--purple-50)">
+        <h3 style="font-size:1.1rem;margin-top:0" data-i18n="camera.captureTitle"></h3>
+        <p class="small muted" data-i18n="camera.captureHint"></p>
+        <div class="chips mb-2" data-cf="eye">
+          <button type="button" class="chip" data-v="left" aria-pressed="false" data-i18n="diary.eye.left"></button>
+          <button type="button" class="chip" data-v="right" aria-pressed="false" data-i18n="diary.eye.right"></button>
+          <button type="button" class="chip" data-v="both" aria-pressed="true" data-i18n="diary.eye.both"></button>
+        </div>
+        <button class="btn btn-accent btn-lg" type="button" data-cf="shoot" data-i18n="camera.captureBtn"></button>
+        <p class="small mt-2 mb-0" data-cf="capture-status"></p>
+        <div class="mt-2" data-cf="result"></div>
+      </div>
       <div class="cam-grid mt-2" data-cf="photos"></div>
       <p class="small muted mt-2 mb-0">🔒 <span data-i18n="camera.privacy"></span></p>
     </div>`;
@@ -80,7 +111,109 @@ export function mountCameraFeed(root) {
   function showForm(show) {
     q('form').classList.toggle('hidden', !show);
     q('logout').classList.toggle('hidden', show);
+    q('capture').classList.toggle('hidden', show);
   }
+
+  /* ---------- снимок по кнопке ---------- */
+  let eye = 'both';
+  let shooting = false;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function analysisText(an) {
+    if (!an) return '';
+    if (an.metrics && an.metrics.scleraYellowness != null) {
+      return `${t('metrics.scleraYellowness')}: ${an.metrics.scleraYellowness} · ${t('metrics.redness')}: ${an.metrics.redness}`;
+    }
+    return t('camera.noSclera');
+  }
+
+  function renderResult(scan, imgUrl, an, saved) {
+    const warn = (an.warnings || []).filter((w) => w !== 'no_sclera').map((w) => t(`camera.warn.${w}`)).join(' ');
+    q('result').innerHTML = `<div class="card" style="text-align:left">
+        <div class="flex" style="align-items:flex-start;gap:14px;flex-wrap:wrap">
+          <img src="${esc(imgUrl)}" alt="" style="width:220px;max-width:100%;border-radius:12px">
+          <div style="flex:1;min-width:200px">
+            <b>${esc(t('device.resultTitle'))}</b><br><span class="small muted">${esc(formatDate(scan.takenAt))} · ${esc(t(`diary.eye.${scan.eye}`))}</span>
+            ${METRIC_KEYS.filter((k) => scan.metrics[k] != null).map((k) => {
+              const st = metricStatus(k, scan.metrics[k]);
+              return `<div class="flex-between small mt-1"><span>${esc(t(`metrics.${k}`))}</span><span><b>${scan.metrics[k]}</b> <span class="badge ${st === 'ok' ? 'badge-ok' : st === 'watch' ? 'badge-warn' : 'badge-bad'}">${esc(t(`metrics.status.${st}`))}</span></span></div>`;
+            }).join('')}
+            ${warn ? `<p class="small mt-1 mb-0" style="color:var(--orange-600)">${esc(warn)}</p>` : ''}
+            <p class="small muted mt-1 mb-0">${esc(t('camera.analysisNote'))}</p>
+          </div>
+        </div>
+        <p class="small muted mt-2 mb-1">${esc(t(saved ? 'device.savedNote' : 'device.notSavedNote'))}</p>
+        ${saved ? `<a class="btn btn-primary btn-sm" href="diary.html">${esc(t('device.openDiary'))}</a>` : `<a class="btn btn-primary btn-sm" href="register.html?next=device.html">${esc(t('nav.login'))}</a>`}
+      </div>`;
+  }
+
+  async function shoot() {
+    if (shooting) return;
+    const base = serverUrl();
+    const pass = localStorage.getItem(PASS_KEY);
+    if (!base || !pass) return;
+    shooting = true;
+    q('shoot').disabled = true;
+    q('result').innerHTML = '';
+    const say = (text) => { q('capture-status').textContent = text; };
+    try {
+      say(t('camera.captureSending'));
+      const r = await fetch(`${base}/api/capture`, { method: 'POST', headers: { Authorization: authHeader(pass) } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const { request_id: id } = await r.json();
+      say(t('camera.captureWait'));
+      const t0 = Date.now();
+      let res = null;
+      while (Date.now() - t0 < CAPTURE_TIMEOUT_MS) {
+        await sleep(CAPTURE_POLL_MS);
+        const s2 = await fetch(`${base}/api/capture/${encodeURIComponent(id)}`, { headers: { Authorization: authHeader(pass) } });
+        if (!s2.ok) continue;
+        res = await s2.json();
+        if (res.status === 'taking') say(t('camera.captureTaking'));
+        if (res.status === 'done' || res.status === 'expired') break;
+      }
+      if (!res || res.status !== 'done' || !res.photo) { say(t('camera.captureNoCamera')); return; }
+
+      const p = res.photo;
+      const blob = await (await fetch(base + p.url, { headers: { Authorization: authHeader(pass) } })).blob();
+      const imgUrl = URL.createObjectURL(blob);
+      const an = p.analysis || {};
+      if (!an.metrics || an.metrics.scleraYellowness == null) {
+        say('');
+        q('result').innerHTML = `<div class="alert alert-warn"><span class="a-ico">👁️</span><div>
+            <p>${esc(t('camera.noSclera'))}</p>
+            <img src="${esc(imgUrl)}" alt="" style="width:220px;max-width:100%;border-radius:12px"></div></div>`;
+        return;
+      }
+      const scan = normalizeScan({
+        type: 'scan', protocol: 1, id: `cam-${p.id}`,
+        deviceId: `SK-CAM-${p.device || 'cam'}`, timestamp: p.received_at, eye,
+        metrics: an.metrics, image: await blobToSmallDataUrl(blob),
+      }, 'device');
+      let saved = false;
+      if (storage.currentUser()) {
+        await storage.addScan(scan);
+        saved = true;
+        try { await completeTask('scan'); } catch (_) { /* ignore */ }
+      }
+      say('');
+      renderResult(scan, imgUrl, an, saved);
+      refresh();
+    } catch (e) {
+      say(t('camera.offline', { err: e.message }));
+    } finally {
+      shooting = false;
+      q('shoot').disabled = false;
+    }
+  }
+
+  q('eye').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    eye = b.dataset.v;
+    q('eye').querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  q('shoot').addEventListener('click', () => { shoot().catch((e) => toast(e.message, { icon: '⚠️' })); });
 
   function stop() {
     if (timer) clearInterval(timer);
@@ -120,6 +253,7 @@ export function mountCameraFeed(root) {
           ${esc(t('camera.device'))}: ${esc(p.device || '—')}<br>
           ${esc(t('camera.sensorA'))}: ${esc(luxText(p.lux_a))}<br>
           ${esc(t('camera.sensorB'))}: ${esc(luxText(p.lux_b))}
+          ${p.analysis ? `<br><span class="muted">${esc(analysisText(p.analysis))}</span>` : ''}
         </div>
       </div>`).join('');
 
